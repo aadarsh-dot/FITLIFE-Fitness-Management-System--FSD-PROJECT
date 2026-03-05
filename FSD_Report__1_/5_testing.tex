@@ -1,0 +1,118 @@
+\chapter{TESTING}
+Testing is an immutable requirement of web development, ensuring that user logic is properly routed, the interface remains bug-free, and database requests persist harmoniously. Without structural testing, an application may present silent errors, unexpected routing loops, or fatal backend HTTP crashes that disrupt usability. Testing spans multiple dimensions, specifically: unit testing for isolated scopes, integration testing for component combinations, and system/performance evaluations governing macroscopic traffic flow.  
+\noindent
+Unit testing evaluates unique functions such as authentication callbacks and React component renders securely independent of external logic. Integration testing tests communication loops—for instance, asserting that the frontend successfully calls a protected Express backend route and subsequently stores the fetched database array into a React Context. Performance testing validates query response latency connecting geographically distant cloud instances scaling effectively under synthetic load configurations.
+
+\section{Unit Testing}
+Unit testing focuses intently on an isolated function or a solitary UI component. The test validates its expected behavior when injected with synthetic, predefined inputs without establishing full network requests to an authentic database. Employing Javascript libraries like React Testing Library and Jest, components such as numerical input boxes, password hashers, and localized UI behaviors natively pass verification independently.
+
+\renewcommand{\arraystretch}{1.3}
+
+\begin{longtable}{|p{1.5cm}|p{2.5cm}|p{4cm}|p{4cm}|c|}
+    
+    \hline
+    \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+    \hline
+    \endfirsthead
+
+    \hline
+    \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+    \hline
+    \endhead
+
+    \hline
+    
+    \endfoot
+
+    \hline
+    \caption{Unit Test Cases for FitLife} \label{tab:unit_tests} \\
+    \endlastfoot
+
+    UT01 & UI Login Form & \raggedright Verify that submitting an empty credentials form triggers local validation errors & \raggedright Validation hint renders successfully preventing backend call & Pass \\
+    \hline
+    UT02 & JWT Verification & \raggedright Inject a synthetically malformed session token into the Auth middleware & \raggedright Middleware instantly rejects the request with HTTP 401 & Pass \\
+    \hline
+    UT03 & Progress Stats & \raggedright Feed a negative numerical value into the Calories input parameter & \raggedright Form rejects negative metrics alerting the user & Pass \\
+    \hline
+    UT04 & Payment Modal & \raggedright Input a synthetically shortened debit-card sequence & \raggedright Regex triggers formatting constraints rejecting completion & Pass \\
+    \hline
+    UT05 & Routing Core & \raggedright Trigger navigation toward '/admin' passing a 'user' role prop & \raggedright Redirection loop firmly redirects to the '/dashboard' & Pass \\
+    \hline
+\end{longtable}
+
+
+\newpage
+\section{Integration Testing}
+Integration testing guarantees that multiple individually tested software components communicate collaboratively without syntax errors or mismatched data schemas. Within FitLife, this primarily verifies the bridge connecting the interactive React frontend directly to the Express server routes manipulating the MongoDB database cluster. It guarantees that parsing JSON arrays over an asynchronous network connection preserves complete accuracy.
+\FloatBarrier % Prevents table from moving to the next page
+\vspace{-10pt} % Reduces extra space before the table
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{|c|p{3cm}|p{3cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        IT01 & Registration Flow & Execute complete user registration tracking database payload delivery & User effectively appears inside MongoDB cluster & Pass \\
+        \hline
+        IT02 & Workout Append & Admin pushes complete JSON schema to `/api/workouts` & Dashboard instantly unmounts and remounts rendering the new array & Pass \\
+        \hline
+        IT03 & Statistics Accumulator & Progress form submission sequentially updates streak via `PUT /stats` & Both streak counter and visual graphs redraw accurately & Pass \\
+        \hline
+        IT04 & Logout Context & Executing active session logout logic alongside clearing of caches & Local storage purges completely triggering `Navigate` module & Pass \\
+        \hline
+        IT05 & Admin Promotion & Administrator selects 'Promote' within the User Management panel & API returns `{role: 'admin'}` propagating instant GUI badge color shift & Pass \\
+        \hline
+    \end{tabular}
+    \caption{Integration Test Cases for FitLife}
+    \label{tab:integration_tests}
+\end{table}
+\newpage
+\section{System Testing}
+System testing governs macroscopic functionality assessing whether the full deployment stack—ranging from cloud configuration, port configurations, proxy settings, to environment variables—aligns constructively. System tests actively engage all aspects, including multi-threaded interactions originating from separate browser sessions executing routines concurrently.
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \begin{tabular}{|c|c|p{4cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        ST01 & Build Compilation & Execute complete Vite frontend production build compilation & Build folders compile cleanly without missing node dependencies & Pass \\
+        \hline
+        ST02 & Node Execution & Server launches binding correctly without port collision utilizing internal variables & Listening sequence confirms active connection to cluster & Pass \\
+        \hline
+        ST03 & Responsiveness & Modifying viewport bounds dynamically simulating mobile tablets and phones & Flexbox and CSS Grid geometries reflow dynamically without overflow & Pass \\
+        \hline
+        ST04 & Data Redundancy & Accessing identical user metrics simultaneously from different local configurations & MongoDB gracefully handles rapid concurrent polling & Pass \\
+        \hline
+    \end{tabular}
+    \caption{System Test Cases for FitLife}
+    \label{tab:system_tests}
+\end{table}
+\newpage
+
+\section{Performance \& Security Testing}
+Performance testing establishes whether the server and database combinations manage escalating loads securely. Security testing further tests resistance against conventional web vulnerabilities including cross-site scripting (XSS), request forgery, and brute-force interactions. A Gym Management infrastructure must strictly observe these parameters guaranteeing member data obfuscation and sustained operational availability.
+\begin{table}[H]
+    \centering
+    \renewcommand{\arraystretch}{1.3}
+    \small
+    \begin{tabular}{|c|c|p{3cm}|p{3cm}|c|}
+        \hline
+        \textbf{Test Case ID} & \textbf{Component} & \textbf{Test Description} & \textbf{Expected Result} & \textbf{Status} \\
+        \hline
+        PS01 & API Latency & \raggedright Determine time to pull massive workout catalogue over standard network speeds & \raggedright Fetching completes routinely under 400ms & Pass \\
+        \hline
+        PS02 & Query Efficacy & \raggedright Admin requests deep full-member statistics table involving hundreds of documents & \raggedright Mongoose indexing retrieves cluster payloads effectively & Pass \\
+        \hline
+        PS03 & Request Spoofing & \raggedright Synthetically impersonating specific token headers toward arbitrary API destinations & \raggedright The server forcibly terminates the connection dropping any read/write events & Pass \\
+        \hline
+        PS04 & Component Render Cycle & \raggedright Monitoring 'recharts' DOM updates during rapid metric submissions & \raggedright React handles aggressive state-setting avoiding redundant reconciliation & Pass \\
+        \hline
+    \end{tabular}
+    \caption{Performance \& Security Test Cases for FitLife}
+    \label{tab:performance_tests}
+\end{table}
+
+

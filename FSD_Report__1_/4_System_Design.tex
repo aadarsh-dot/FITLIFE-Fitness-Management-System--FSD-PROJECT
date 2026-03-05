@@ -1,0 +1,125 @@
+\chapter{SYSTEM DESIGN }
+
+ \section{Use case model}
+ \begin{figure}[H]
+     \centering
+\begin{tikzpicture}[
+    usecase/.style={ellipse, draw, minimum width=3cm, minimum height=1cm, text centered, font=\small},
+    actor/.style={rectangle, text centered, font=\small}
+]
+    % System boundary
+    \draw[dashed] (-2, -5) rectangle (6, 5.5);
+    \node at (2, 5.8) {\textbf{FitLife System}};
+
+    % Actors
+    \node[actor] (User) at (-4, 0) {User};
+    \node[actor] (Admin) at (8, 0) {Admin};
+
+    % Use cases for User
+    \node[usecase] (Register) at (2, 4.5) {Register/Login};
+    \node[usecase] (LogOut) at (2, 3.5) {Browse Workouts};
+    \node[usecase] (UpdateStats) at (2, 2.5) {Update Statistics};
+    \node[usecase] (ViewProgress) at (2, 1.5) {View Progress};
+    \node[usecase] (Feedback) at (2, 0.5) {Provide Feedback};
+    
+    % Use cases for Admin
+    \node[usecase] (ManageUsers) at (2, -1) {Manage Users};
+    \node[usecase] (ManageWorkouts) at (2, -2.5) {Manage Workouts};
+    \node[usecase] (ViewAnalytics) at (2, -4) {View Analytics};
+
+    % Draw lines for User
+    \draw (User) -- (Register);
+    \draw (User) -- (LogOut);
+    \draw (User) -- (UpdateStats);
+    \draw (User) -- (ViewProgress);
+    \draw (User) -- (Feedback);
+    
+    % Draw lines for Admin
+    \draw (Admin) -- (Register);
+    \draw (Admin) -- (ManageUsers);
+    \draw (Admin) -- (ManageWorkouts);
+    \draw (Admin) -- (ViewAnalytics);
+    
+\end{tikzpicture}
+     \caption{Use Case Diagram: FitLife Gym Management Platform}
+     \label{fig:Use_case}
+ \end{figure}
+ This Use Case Diagram illustrates the distinct paths of interaction between the two primary roles within FitLife. The standard User interacts heavily with the consumer-facing features comprising workout exploration and statistical modifications. Conversely, the Administrator possesses unique access enabling macroscopic manipulation over active members and overarching routine configurations.
+
+  \section{Activity Diagram}
+  \subsection{User Registration and Progress Tracking}
+ \begin{figure}[H]
+     \centering
+\begin{tikzpicture}[
+    state/.style={rectangle, rounded corners, draw, text centered, minimum width=2.5cm, minimum height=1cm, font=\small},
+    arrow/.style={->, >=stealth, thick}
+]
+    \node[circle, draw, fill=black, inner sep=2pt] (start) at (0, 6) {};
+    \node[state] (login) at (0, 4.5) {Login / Register};
+    \node[state] (dashboard) at (0, 3) {Dashboard Access};
+    \node[state] (update) at (-3, 1) {Log Daily Metrics};
+    \node[state] (view) at (3, 1) {Browse Workouts};
+    \node[state] (save) at (-3, -1) {Save to Database};
+    \node[circle, draw, thick, inner sep=3pt] (end) at (0, -2.5) {};
+    \fill (end) circle (1.5pt);
+    
+    \draw[arrow] (start) -- (login);
+    \draw[arrow] (login) -- (dashboard);
+    \draw[arrow] (dashboard) -| (update);
+    \draw[arrow] (dashboard) -| (view);
+    \draw[arrow] (update) -- (save);
+    \draw[arrow] (save) -- (end);
+    \draw[arrow] (view) -- (end);
+    
+\end{tikzpicture}
+     \caption{Activity Diagram - User Flow}
+     \label{fig:activity_user}
+ \end{figure}
+The activity flow follows the core experience of an authenticated user navigating the application's central features. Immediately upon routing onto the Dashboard, the context API evaluates their credentials. Verified users freely alter their internal states directly interfacing with the MongoDB Atlas infrastructure.
+
+\subsection{Admin Governance Flow}
+ \begin{figure}[H]
+     \centering
+\begin{tikzpicture}[
+    state/.style={rectangle, rounded corners, draw, text centered, minimum width=2.5cm, minimum height=1cm, font=\small},
+    arrow/.style={->, >=stealth, thick}
+]
+    \node[circle, draw, fill=black, inner sep=2pt] (start) at (0, 6) {};
+    \node[state] (auth) at (0, 4.5) {Admin Login};
+    \node[state] (panel) at (0, 3) {Admin Panel Selection};
+    \node[state] (users) at (-3.5, 1) {Manage Users/Roles};
+    \node[state] (analytics) at (0, 1) {View System Analytics};
+    \node[state] (workouts) at (3.5, 1) {Add/Edit Workouts};
+    \node[circle, draw, thick, inner sep=3pt] (end) at (0, -1.5) {};
+    \fill (end) circle (1.5pt);
+
+    \draw[arrow] (start) -- (auth);
+    \draw[arrow] (auth) -- (panel);
+    \draw[arrow] (panel) -| (users);
+    \draw[arrow] (panel) -- (analytics);
+    \draw[arrow] (panel) -| (workouts);
+    \draw[arrow] (users) |- (end);
+    \draw[arrow] (analytics) -- (end);
+    \draw[arrow] (workouts) |- (end);
+\end{tikzpicture}
+     \caption{Activity Diagram - Admin Workflows}
+     \label{fig:activity_admin}
+ \end{figure}
+ This chart traces the strict security clearance expected from an administrative login. Upon bypassing restricted API validations, the admin navigates a segmented panel directing them explicitly to modifying users, assessing analytics, or appending newly constructed workouts.
+  \section{Project Design}
+  System design is the process of defining the architecture, components, modules, interfaces, and data for a system to satisfy specified requirements. Good system architecture focuses on scalability, reliable state manipulation, efficient data flow, and highly optimized UI rendering.\\\\
+  In FitLife, the architecture is strictly modularized utilizing components built with React Hooks (`useState`, `useEffect`, `useContext`). It maintains a clean separation of concerns where presentation layer logic does not heavily entangle with database fetching. 
+
+  \subsection{UI Design}
+ \textbf{The user interface applies dynamic design themes drawing inspiration from natural hues aiming to enforce health and progression conceptually natively through minimal layouts, avoiding visually overloaded forms and panels.}
+ 
+ \subsection{Database Design}
+ \medskip
+ MongoDB collections act as independent unrestrictive JSON clusters defining specific objects. User collections maintain names, emails, securely hashed passwords, and permission flags. Stats collections operate independently but inherently bind references tracking cumulative achievements. Workout catalogs encapsulate arrays holding nested instruction blocks simulating complicated real-world multi-step physical routines securely.
+ \\\\
+ \subsection{Authentication Flow Design}
+ Secure JSON Web Tokens (JWT) or direct authenticated session protocols evaluate data payloads. A centralized context wrapper continuously polls local storage or active server statuses preserving user persistence even throughout catastrophic browser refreshes, establishing immense UX trust.
+ 
+ \subsection{API Design}
+ The backend implements rigorously categorized RESTful controllers. HTTP conventions dictate interactions natively (`GET` for fetching charts array, `POST` for applying new registrations/workouts, `PUT` for altering distinct properties, `DELETE` zeroing parameters).
+

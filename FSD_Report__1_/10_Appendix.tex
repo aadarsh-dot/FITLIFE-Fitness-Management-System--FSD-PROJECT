@@ -1,0 +1,37 @@
+\chapter{APPENDIX}
+
+This section contains supplementary information and specific configuration notes related to the deployment of the FitLife Gym Management system.
+
+\section{Environment Variables Configuration}
+
+Both the frontend and backend architectures require strict isolation of operational ports, proxying variables, and sensitive data-transmission constraints utilizing \texttt{.env} dot-files. The backend explicitly necessitates the declaration of \texttt{MONGO\_URI} mapping directly toward the cloud-based MongoDB cluster along with an active, randomly hardened \texttt{JWT\_SECRET} key guaranteeing session token signatures remain immutable. 
+\\
+\begin{lstlisting}[style=csharpstyle]
+# Backend Example (.env)
+MONGO_URI=mongodb+srv://admin:secureToken@cluster0.abc.mongodb.net/fitlife?retryWrites=true&w=majority
+PORT=5000
+JWT_SECRET=super_secret_jwt_key
+\end{lstlisting}
+
+\section{Essential Development Commands}
+Once the repository is initialized natively from Git, the application depends on immediate package resolution utilizing \texttt{npm} to populate the \texttt{node\_modules} folder structure. The commands required to actively run, compile, or lint the application include:
+\\
+\begin{itemize}
+    \item \texttt{npm install} (Administered simultaneously inside both the \texttt{/frontend} and \texttt{/backend} folders)
+    \item \texttt{npm run dev} (Executed in \texttt{/frontend} initializing the rapid Vite HMR development server)
+    \item \texttt{node server.js} (Executed in \texttt{/backend} securely binding the endpoints to \texttt{localhost:5000})
+    \item \texttt{npm run build} (Compiling the React JavaScript into strictly optimized production-ready static assets)
+\end{itemize}
+
+\section{Core Dependencies}
+
+The MERN architecture thrives based strictly upon verified open-source libraries integrated natively via typical \texttt{package.json} configurations. Extensive functionality including localized storage manipulation, vector routing, chart visualization, and encrypted role-based routing natively trace dependencies to:
+
+\begin{itemize}
+    \item \textbf{React Router DOM:} Imposes deep hierarchical pathing.
+    \item \textbf{Recharts:} Parses JSON state arrays generating intricate, highly styled dashboard line/bar matrices.
+    \item \textbf{Lucide-React:} Injects deeply customizable, responsive vector SVG web icons directly correlating visual interface states.
+    \item \textbf{Bcrypt.js:} Injects heavy salting mechanisms algorithmically obfuscating raw password queries before MongoDB transmission.
+    \item \textbf{Mongoose:} Standardizes arbitrary Document models mapping rigorous types (Boolean, Number, String arrays) onto NoSQL objects.
+    \item \textbf{Cors:} Allows specialized port bridging connecting Vite queries directly into an active, listening Express router schema safely bypassing implicit browser policy exceptions.
+\end{itemize}

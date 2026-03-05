@@ -1,0 +1,19 @@
+\chapter{SUPPORTING LITERATURE}
+
+\section{Introduction to the MERN Stack}
+The MERN stack has emerged as a premier standard for building robust, scalable web applications entirely within a unified JavaScript ecosystem. Comprising MongoDB, Express.js, React.js, and Node.js, this architecture effectively bridges the gap between client-side responsiveness and server-side logic by relying exclusively on JavaScript objects. FitLife relies aggressively on this synergy, manipulating JSON directly from a MongoDB query straight into a charted UI React component seamlessly.
+
+\section{MongoDB: NoSQL Data Structures}
+Traditional SQL databases often present rigid schema requirements that complicate rapid iteration. MongoDB provides a flexible, document-based NoSQL architecture that maps perfectly to dynamic object attributes commonly required when logging complex workout routines or varied fitness statistics. The implementation of Mongoose schemas on top of MongoDB introduces just enough structure to eliminate data contamination while maintaining overarching schema elasticity.
+
+\section{React.js alongside Modern State Management}
+React revolutionized UI rendering by utilizing a Virtual DOM (Document Object Model) that algorithmically mitigates slow browser layout rerenders. Combined with native Hook structures like `useEffect` for data polling and `useContext` for session persistence without redundant prop drilling, React grants FitLife standard user dashboards hyper-responsive navigational traits normally reserved for native desktop applications.
+
+\section{Express Native Routing}
+Rather than employing bulky monolithic server structures, Express.js provides an un-opinionated routing scaffold. This literature underscores why Express serves as an ideal intermediate controller structure, interpreting asynchronous HTTP requests targeting endpoints (`/api/stats`, `/api/workouts`) and piping them directly to Mongoose models. Its native compatibility with JWT (JSON Web Tokens) secures administrative boundaries implicitly.
+
+\section{Role-Based Access Control (RBAC)}
+RBAC is a foundational security theorem outlining that users inherently gain or lose permissions strictly aligned to their assigned class role. Within the FitLife ecosystem, identifying a generalized 'user' or an 'admin' dynamically modifies the visible UI layer (for instance, rendering an exclusive "Add Workouts" button) while the backend rigorously enforces matching security hurdles on incoming endpoint payloads.
+
+\section{Data Visualization methodologies using Recharts}
+Transforming raw numerical output streams into comprehensible data charts remains a cornerstone of successful dashboard applications. Supporting web documentation clearly signifies that native SVG rendering libraries (e.g. 'recharts') ensure mathematical vectors scale limitlessly without pixel degradation, guaranteeing user metrics remain readable across tablets, phones, and expansive desktop displays.

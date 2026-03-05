@@ -1,0 +1,11 @@
+\chapter{DEPLOYMENT}
+\section{Folder Structure}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.8\textwidth]{exe.png}
+    \caption{Application files and important directories}
+    \label{fig:deployment_exe}
+\end{figure}
+The deployment process for the MERN stack application involves setting up two primary environments: the backend Node.js server and the frontend React/Vite development or production build.\\\\
+For the local execution, the environment relies heavily on configuring the \texttt{.env} file situated within the `backend` directory. This file dictates the direct connection bindings to the MongoDB Atlas cluster and sets the operational port, commonly `5000`. Launching the backend simply requires executing `npm run init` and `node server.js` to begin actively listening for database interactions. \\\\
+The frontend, isolated in the `frontend` folder, compiles utilizing the modern, lightning-fast Vite bundler. A corresponding `vite.config.js` script dictates local proxying, ensuring that when the frontend transmits an HTTP request toward `/api`, Vite natively intercepts and reroutes it directly into the running local server, preventing Cross-Origin Resource Sharing (CORS) exceptions. Executing `npm run dev` instantly spins up the React environment on port `5173`. When preparing for a real-world web deployment, running `npm run build` compiles the React codebase directly into strict, minified static HTML/JS files that can optionally be served directly out of the Node backend.
