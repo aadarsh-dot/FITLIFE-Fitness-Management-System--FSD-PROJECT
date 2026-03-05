@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <!-- Background circle -->
+  <circle cx="32" cy="32" r="32" fill="#A5C89E"/>
+  <!-- Dumbbell bar -->
+  <rect x="12" y="30" width="40" height="4" rx="2" fill="white"/>
+  <!-- Left weight outer -->
+  <rect x="8" y="22" width="10" height="20" rx="3" fill="white"/>
+  <!-- Left weight inner -->
+  <rect x="10" y="25" width="6" height="14" rx="2" fill="#A5C89E"/>
+  <!-- Right weight outer -->
+  <rect x="46" y="22" width="10" height="20" rx="3" fill="white"/>
+  <!-- Right weight inner -->
+  <rect x="48" y="25" width="6" height="14" rx="2" fill="#A5C89E"/>
+</svg>
